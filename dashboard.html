@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShelfSense · Arima-24</title>
+<meta name="description" content="AI that finds empty shelves before customers do, and tells staff why.">
+<link rel="stylesheet" href="theme.css">
+<style>
+.hero{padding:56px 0 36px}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.04;margin:10px 0 14px;max-width:16ch}
+.hero p{color:var(--soft);font-size:18px;max-width:60ch;line-height:1.5;margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 18px}
+.controls select{font:inherit;font-size:14px;padding:9px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--box);color:var(--ink)}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.kpi .v{font-family:var(--serif);font-size:38px;margin-top:6px}
+.kpi .s{color:var(--soft);font-size:13px;margin-top:4px}
+.main{grid-template-columns:1.25fr 1fr}
+.alert{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.alert:last-child{border-bottom:0}
+.alert:hover .t{text-decoration:underline}
+.alert .t{font-weight:600;font-size:15px}
+.alert .w{color:var(--soft);font-size:13.5px;line-height:1.45;grid-column:1/-1}
+.alert .do{font-size:13.5px;grid-column:1/-1}
+.alert .r{font-family:var(--serif);font-size:18px;text-align:right}
+.alert.done{opacity:.4}
+.ph{color:var(--gold)}.so{color:var(--red)}.ok{color:var(--green)}
+.list{max-height:640px;overflow:auto;padding-right:6px}
+#chart{width:100%;height:230px;display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--soft);margin-top:8px;flex-wrap:wrap}
+.legend b{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;font-size:13.5px}
+.facts div span{display:block;color:var(--faint);font-size:12px}
+.ask{display:flex;gap:8px;margin-top:10px}
+.ask input{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--box);color:var(--ink)}
+.answer{margin-top:14px;font-size:14.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap}
+.how{grid-template-columns:repeat(3,1fr);margin:40px 0}
+.how h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:8px 0}
+.how p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:0}
+footer{padding:28px 0 48px;color:var(--faint);font-size:13px}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.main,.how{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="wrap">
+  <nav class="nav"><a href="./" class="mark" style="text-decoration:none">Shelf<i>·</i>Sense</a>
+    <div><a href="#how">How it works</a><a href="deck.html">Pitch deck</a></div></nav>
+
+  <section class="hero">
+    <div class="eyebrow">Arima-24 · 3 stores · live demo</div>
+    <h1>Empty shelves, found before customers find them.</h1>
+    <p>ShelfSense reads every till sale and every stock number, and spots two problems. One: the system says the item is there but nobody is buying it, so it's probably missing from the shelf. Two: stock really is running out before the next delivery lands. Staff get one list: what to fix, where, and what it saves.</p>
+  </section>
+
+  <div class="controls">
+    <select id="store"></select>
+    <button class="btn" id="tick">Run the next hour ▸</button>
+    <button class="btn" id="reset">New day of data</button>
+    <span class="eyebrow" id="clock"></span>
+  </div>
+
+  <div class="grid kpis">
+    <div class="cell kpi"><div class="eyebrow">Revenue at risk today</div><div class="v num" id="k1"></div><div class="s">if no one acts on the list</div></div>
+    <div class="cell kpi"><div class="eyebrow">Phantom stock</div><div class="v num ph" id="k2"></div><div class="s">system says yes, shelf says no</div></div>
+    <div class="cell kpi"><div class="eyebrow">Running out</div><div class="v num so" id="k3"></div><div class="s">will empty before delivery</div></div>
+    <div class="cell kpi"><div class="eyebrow">Saved by acting</div><div class="v num ok" id="k4">₹0</div><div class="s">tick off an alert to count it</div></div>
+  </div>
+
+  <div class="grid main">
+    <div class="cell">
+      <div class="eyebrow">Action list · ranked by money at stake</div>
+      <div class="list" id="alerts"></div>
+    </div>
+    <div class="cell">
+      <div class="eyebrow" id="ptitle">Item detail</div>
+      <h2 class="serif" id="pname" style="margin:6px 0 2px;font-size:28px"></h2>
+      <div id="pstatus" style="font-size:13.5px;color:var(--soft)"></div>
+      <svg id="chart" viewBox="0 0 520 230" preserveAspectRatio="none"></svg>
+      <div class="legend"><span><b style="background:var(--ink)"></b>Actual sales</span><span><b style="background:var(--blue)"></b>AI forecast</span><span><b style="background:var(--red)"></b>Stock on system</span></div>
+      <div class="facts" id="facts"></div>
+      <div style="margin-top:26px" class="eyebrow">Ask ShelfSense</div>
+      <form class="ask" id="askf"><input id="q" placeholder="Why is milk empty? · What should I reorder?"><button class="btn dark">Ask</button></form>
+      <div class="answer" id="ans"></div>
+    </div>
+  </div>
+
+  <section id="how" class="grid how">
+    <div class="cell"><div class="eyebrow">01 · Forecast</div><h3>How much will sell</h3><p>For each item in each store, the model learns its normal sales rate by hour and by day of week from 60 days of till data, and updates every hour.</p></div>
+    <div class="cell"><div class="eyebrow">02 · Silence check</div><h3>Is it really on the shelf?</h3><p>If an item normally sells 6 an hour and has sold zero for 3 hours while the system shows 40 in stock, that's almost impossible by chance. ShelfSense flags it as phantom stock and sends someone to look.</p></div>
+    <div class="cell"><div class="eyebrow">03 · Cover check</div><h3>Will it last until delivery?</h3><p>Stock ÷ forecast = days of cover. If cover is shorter than supplier lead time plus a safety buffer, it raises a reorder with the right quantity, before the gap happens.</p></div>
+  </section>
+  <footer>ShelfSense · a ForgeX Tech &amp; AI build by Itish Pande · Affective. Data is simulated for the hypothetical Arima-24 chain.</footer>
+</div>
+<script src="app.js"></script>
+</body></html>
