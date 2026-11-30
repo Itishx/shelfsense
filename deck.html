@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShelfSense Pitch</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+body{overflow-x:hidden}
+.deck{max-width:1100px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 80px}
+.slide{aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);margin:0 0 28px;padding:clamp(20px,4.5vw,56px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.slide .n{position:absolute;right:28px;bottom:20px;font-size:12px;color:var(--faint)}
+.slide h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.8vw,46px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 18px;max-width:22ch}
+.slide p,.slide li{color:var(--soft);font-size:clamp(13px,1.45vw,18px);line-height:1.5}
+.cols{display:grid;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:auto}
+.cols>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(10px,1.8vw,20px);background:var(--box)}
+.cols h4{margin:0 0 6px;font-size:clamp(13px,1.4vw,17px)}
+.cols p{margin:0;font-size:clamp(11px,1.2vw,15px)}
+.big{font-family:var(--serif);font-size:clamp(26px,4vw,52px);color:var(--ink)}
+.title{justify-content:center}
+.title h1{font-size:clamp(40px,7vw,92px);margin:8px 0 12px}
+.title h1 i{color:var(--red);font-style:normal}
+.bar{display:flex;gap:8px;position:fixed;bottom:16px;left:50%;transform:translateX(-50%)}
+@media print{.bar{display:none}.slide{break-after:page;margin:0;border:0}.deck{padding:0}}
+</style></head><body>
+<div class="deck">
+
+<section class="slide title">
+  <div class="eyebrow">ForgeX · Tech &amp; AI · Itish Pande</div>
+  <h1 class="serif">Shelf<i>·</i>Sense</h1>
+  <p style="font-size:clamp(16px,2vw,24px);max-width:34ch">AI that finds empty shelves before Arima-24's customers do, and tells staff exactly what to fix.</p>
+  <div class="n">1 / 7</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The problem</div>
+  <h2>A customer walks in for milk. The shelf is empty. The sale is gone.</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div><div class="big">8%</div><p>of items are out of stock at any moment in a typical grocery store (industry average)</p></div>
+    <div><div class="big">~4%</div><p>of grocery revenue is lost to stock-outs</p></div>
+    <div><div class="big">1 in 3</div><p>shoppers who don't find an item buy it at another store, not a substitute</p></div>
+  </div>
+  <div class="n">2 / 7 · sources: Gruen &amp; Corsten (GMA/FMI), IHL Group</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Why it happens</div>
+  <h2>There are two kinds of empty shelf, and today nobody can tell them apart.</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div><h4 style="color:var(--gold)">1 · Phantom stock</h4><p>The system says 40 in stock. The shelf is bare: the stock is still in the back room, on the wrong shelf, damaged or stolen. The system never reorders, because it thinks everything is fine.</p></div>
+    <div><h4 style="color:var(--red)">2 · Real stock-out</h4><p>The store really runs out before delivery lands. Reorders are based on fixed minimums, not on what will actually sell this week, at this store.</p></div>
+  </div>
+  <div class="n">3 / 7</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The solution</div>
+  <h2>ShelfSense reads till sales and stock every hour, and turns them into one action list.</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div><h4>Forecast</h4><p>Learns how much each item sells, per store, per hour, per weekday.</p></div>
+    <div><h4>Silence check</h4><p>Item usually sells 6 an hour, has sold 0 in 3 hours, and the system says it's there. That's under a 1% chance. → "Check aisle 1."</p></div>
+    <div><h4>Cover check</h4><p>Stock ÷ forecast is shorter than supplier lead time → "Reorder 84 today."</p></div>
+  </div>
+  <div class="n">4 / 7</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The build · live demo</div>
+  <h2>A working dashboard for 3 stores and 40 items, ranked by money at stake.</h2>
+  <p>Pick a store and run the day hour by hour. Phantom-stock and running-out alerts appear with the reason and what to do. Mark one done and "Saved" goes up. Ask in plain words: <em>"why is milk empty?"</em></p>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div><h4>Try it</h4><p><a href="./">Open the live demo →</a></p></div>
+    <div><h4>Under the hood</h4><p>Exponential-smoothing demand forecast × weekday and hour curves · Poisson zero-sales test for phantom stock · lead-time cover model for reorders.</p></div>
+  </div>
+  <div class="n">5 / 7</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Business viability</div>
+  <h2>For a 20-store chain, it pays for itself in the first month.</h2>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr)">
+    <div><div class="big">₹60 Cr</div><p>yearly revenue, 20 stores (assumed)</p></div>
+    <div><div class="big">₹2.4 Cr</div><p>lost to empty shelves a year at 4%</p></div>
+    <div><div class="big">₹1 Cr</div><p>recovered if we fix 40% of it (pilot target)</p></div>
+    <div><div class="big">₹15k</div><p>per store per month, so ₹36 L a year. That's about a 2.8x return for the chain.</p></div>
+  </div>
+  <p style="margin-top:14px">It needs no new hardware: it reads the POS and inventory data the store already has. Shelf cameras are an optional add-on later.</p>
+  <div class="n">6 / 7</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Rollout &amp; honest limits</div>
+  <h2>Start with one store and the 200 items that matter most.</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div><h4>Weeks 1–2</h4><p>Connect POS + inventory. Learn sales patterns. Phantom alerts only.</p></div>
+    <div><h4>Weeks 3–6</h4><p>Add reorder suggestions. Measure stock-out rate and lost sales against a control store.</p></div>
+    <div><h4>Week 8+</h4><p>Roll out to the chain. Send supplier orders automatically once suggestions are 95%+ accepted.</p></div>
+  </div>
+  <p style="margin-top:14px">Limits: slow-selling items have too few sales for the silence check, so they need shelf cameras or staff scans. Data is simulated in this demo.</p>
+  <div class="n">7 / 7</div>
+</section>
+</div>
+<div class="bar"><a class="btn" href="./">← Demo</a><button class="btn dark" onclick="print()">Save as PDF</button></div>
+</body></html>
