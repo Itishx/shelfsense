@@ -4,99 +4,158 @@
 <title>ShelfSense Pitch</title>
 <link rel="stylesheet" href="theme.css">
 <style>
-body{overflow-x:hidden}
-.deck{max-width:1100px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 80px}
-.slide{aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);margin:0 0 28px;padding:clamp(20px,4.5vw,56px);display:flex;flex-direction:column;position:relative;overflow:hidden}
-.slide .n{position:absolute;right:28px;bottom:20px;font-size:12px;color:var(--faint)}
-.slide h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.8vw,46px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 18px;max-width:22ch}
-.slide p,.slide li{color:var(--soft);font-size:clamp(13px,1.45vw,18px);line-height:1.5}
+body{overflow-x:hidden;background:#f3f3f1}
+.deck{max-width:1100px;margin:0 auto;padding:24px clamp(12px,4vw,40px) 90px}
+.slide{aspect-ratio:16/9;background:#fff;border:1px solid var(--line);margin:0 0 28px;padding:clamp(18px,4vw,52px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.n{position:absolute;right:clamp(14px,2.5vw,28px);bottom:clamp(10px,1.8vw,20px);font-size:clamp(9px,1vw,12px);color:var(--faint)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(20px,3.4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:clamp(4px,.8vw,10px) 0 clamp(10px,1.6vw,18px);max-width:24ch}
+p,li{color:var(--soft);font-size:clamp(10px,1.3vw,16px);line-height:1.45}
+.eyebrow{font-size:clamp(9px,1vw,12px)}
 .cols{display:grid;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:auto}
-.cols>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(10px,1.8vw,20px);background:var(--box)}
-.cols h4{margin:0 0 6px;font-size:clamp(13px,1.4vw,17px)}
-.cols p{margin:0;font-size:clamp(11px,1.2vw,15px)}
-.big{font-family:var(--serif);font-size:clamp(26px,4vw,52px);color:var(--ink)}
+.cols>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(8px,1.6vw,18px);background:var(--box)}
+.cols h4{margin:0 0 4px;font-size:clamp(11px,1.35vw,16px)}
+.cols p{margin:0;font-size:clamp(9px,1.12vw,14px)}
+.big{font-family:var(--serif);font-size:clamp(20px,3.4vw,44px);color:var(--ink);line-height:1.05}
 .title{justify-content:center}
-.title h1{font-size:clamp(40px,7vw,92px);margin:8px 0 12px}
+.title h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,7vw,92px);margin:8px 0 12px;letter-spacing:-.02em}
 .title h1 i{color:var(--red);font-style:normal}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(14px,3vw,40px);flex:1;min-height:0;align-items:center}
+.rings{position:relative;aspect-ratio:1;width:min(100%,380px);justify-self:center}
+.rings div{position:absolute;border-radius:50%;left:50%;bottom:0;transform:translateX(-50%);display:flex;justify-content:center;padding-top:6%;font-size:clamp(9px,1.1vw,13px);color:var(--ink);text-align:center}
+.mkt{border-top:1px solid var(--line)}
+.mkt>div{display:grid;grid-template-columns:clamp(40px,6vw,70px) 1fr auto;gap:12px;align-items:baseline;padding:clamp(6px,1.1vw,12px) 0;border-bottom:1px solid var(--line)}
+.mkt b{font-size:clamp(10px,1.2vw,14px);letter-spacing:.08em}
+.mkt p{margin:0}
+.mkt .big{font-size:clamp(16px,2.4vw,30px)}
+table{width:100%;border-collapse:collapse;font-size:clamp(9px,1.1vw,14px);margin-top:auto}
+th,td{border:1px solid var(--line);padding:clamp(5px,.9vw,10px);text-align:left;color:var(--soft)}
+th{color:var(--ink);font-weight:600;background:var(--box)}
+tr.us td{color:var(--ink);background:#fff7f5;font-weight:600}
+.y{color:var(--green)}.x{color:var(--red)}
 .bar{display:flex;gap:8px;position:fixed;bottom:16px;left:50%;transform:translateX(-50%)}
-@media print{.bar{display:none}.slide{break-after:page;margin:0;border:0}.deck{padding:0}}
+@media (max-width:760px){.slide{aspect-ratio:auto;min-height:56vw}.split{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr!important}}
+@media print{body{background:#fff}.bar{display:none}.slide{break-after:page;margin:0;border:0}.deck{padding:0}}
+@page{size:landscape;margin:0}
 </style></head><body>
 <div class="deck">
 
+<!-- 1 -->
 <section class="slide title">
   <div class="eyebrow">ForgeX · Tech &amp; AI · Itish Pande</div>
-  <h1 class="serif">Shelf<i>·</i>Sense</h1>
-  <p style="font-size:clamp(16px,2vw,24px);max-width:34ch">AI that finds empty shelves before Arima-24's customers do, and tells staff exactly what to fix.</p>
+  <h1>Shelf<i>·</i>Sense</h1>
+  <p style="font-size:clamp(14px,2vw,24px);max-width:36ch;color:var(--ink)">AI that finds empty shelves before customers do, and tells staff exactly what to fix.</p>
+  <p style="margin-top:clamp(10px,2vw,24px)">Live product: shelfsense-iota.vercel.app</p>
   <div class="n">1 / 7</div>
 </section>
 
+<!-- 2 -->
 <section class="slide">
-  <div class="eyebrow">The problem</div>
-  <h2>A customer walks in for milk. The shelf is empty. The sale is gone.</h2>
+  <div class="eyebrow">Problem</div>
+  <h2>Arima-24 loses sales it already earned, because the shelf is empty.</h2>
   <div class="cols" style="grid-template-columns:repeat(3,1fr)">
-    <div><div class="big">8%</div><p>of items are out of stock at any moment in a typical grocery store (industry average)</p></div>
-    <div><div class="big">~4%</div><p>of grocery revenue is lost to stock-outs</p></div>
-    <div><div class="big">1 in 3</div><p>shoppers who don't find an item buy it at another store, not a substitute</p></div>
+    <div><div class="big">8%</div><p>of items are out of stock at any moment in an average grocery store</p></div>
+    <div><div class="big">~4%</div><p>of revenue lost every year to empty shelves</p></div>
+    <div><div class="big">1 in 3</div><p>shoppers buy it from a competitor instead</p></div>
   </div>
-  <div class="n">2 / 7 · sources: Gruen &amp; Corsten (GMA/FMI), IHL Group</div>
+  <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:0;border-top:0">
+    <div><h4 style="color:var(--gold)">Phantom stock: about half the cases</h4><p>The system says 40 are in stock, but the shelf is bare. The stock is in the back room, misplaced or damaged. The system never reorders.</p></div>
+    <div><h4 style="color:var(--red)">Real stock-out: the other half</h4><p>The store runs out before delivery, because reorder levels are fixed numbers, not a forecast.</p></div>
+  </div>
+  <div class="n">2 / 7 · Sources: Gruen &amp; Corsten, GMA/FMI study; IHL Group</div>
 </section>
 
+<!-- 3 -->
 <section class="slide">
-  <div class="eyebrow">Why it happens</div>
-  <h2>There are two kinds of empty shelf, and today nobody can tell them apart.</h2>
-  <div class="cols" style="grid-template-columns:1fr 1fr">
-    <div><h4 style="color:var(--gold)">1 · Phantom stock</h4><p>The system says 40 in stock. The shelf is bare: the stock is still in the back room, on the wrong shelf, damaged or stolen. The system never reorders, because it thinks everything is fine.</p></div>
-    <div><h4 style="color:var(--red)">2 · Real stock-out</h4><p>The store really runs out before delivery lands. Reorders are based on fixed minimums, not on what will actually sell this week, at this store.</p></div>
+  <div class="eyebrow">Solution</div>
+  <h2>ShelfSense reads the data Arima-24 already has and turns it into one action list.</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div><div class="eyebrow">01 · Forecast</div><h4 style="margin-top:6px">How much will sell</h4><p>Learns each item's sales by store, hour and weekday from till data. It updates every hour.</p></div>
+    <div><div class="eyebrow">02 · Silence check</div><h4 style="margin-top:6px">Is it really on the shelf?</h4><p>It usually sells 6 an hour and has sold 0 in 3 hours, while the system says it's in stock. That's under a 1% chance of being luck. → "Check aisle 1."</p></div>
+    <div><div class="eyebrow">03 · Cover check</div><h4 style="margin-top:6px">Will it last until delivery?</h4><p>Days of stock left vs supplier lead time + safety. → "Reorder 84 today."</p></div>
+  </div>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr;margin-top:0;border-top:0">
+    <div><h4>No new hardware</h4><p>It runs on the POS + inventory data the stores already have</p></div>
+    <div><h4>Ranked by ₹ at stake</h4><p>Staff fix what matters most first</p></div>
+    <div><h4>Plain language</h4><p>Ask "why is milk empty?" and get a straight answer</p></div>
   </div>
   <div class="n">3 / 7</div>
 </section>
 
+<!-- 4 -->
 <section class="slide">
-  <div class="eyebrow">The solution</div>
-  <h2>ShelfSense reads till sales and stock every hour, and turns them into one action list.</h2>
-  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
-    <div><h4>Forecast</h4><p>Learns how much each item sells, per store, per hour, per weekday.</p></div>
-    <div><h4>Silence check</h4><p>Item usually sells 6 an hour, has sold 0 in 3 hours, and the system says it's there. That's under a 1% chance. → "Check aisle 1."</p></div>
-    <div><h4>Cover check</h4><p>Stock ÷ forecast is shorter than supplier lead time → "Reorder 84 today."</p></div>
+  <div class="eyebrow">Product · live</div>
+  <h2>The build: a working dashboard for 3 stores and 40 items.</h2>
+  <div class="split">
+    <div>
+      <p><b style="color:var(--ink)">Try it:</b> open the dashboard, pick a store, and press "Run the next hour." Watch alerts appear as the day goes on.</p>
+      <p>Each alert says <b style="color:var(--ink)">what</b> is wrong, <b style="color:var(--ink)">why</b> the AI thinks so, <b style="color:var(--ink)">what to do</b> about it, and <b style="color:var(--ink)">₹ at risk</b>. Mark one done and "Saved" goes up.</p>
+      <p style="margin-top:14px;color:var(--ink)">shelfsense-iota.vercel.app/dashboard.html</p>
+    </div>
+    <div class="cols" style="margin:0;grid-template-columns:1fr">
+      <div><span class="pill" style="color:var(--gold)">Phantom stock</span><h4 style="margin-top:8px">Amul Toned Milk 500ml · ₹1,340</h4><p>Shows 42 in stock, but none sold in 3 hours. The chance this is luck is 0.4%. → Check the aisle 1 chiller and the back room.</p></div>
+      <div><span class="pill" style="color:var(--red)">Running out</span><h4 style="margin-top:8px">Aashirvaad Atta 5kg · ₹4,770</h4><p>1.2 days left; the supplier takes 3. → Reorder 60 today.</p></div>
+      <div><h4>Under the hood</h4><p>Demand forecast with exponential smoothing and weekday × hour patterns · Poisson zero-sales test · lead-time cover model</p></div>
+    </div>
   </div>
   <div class="n">4 / 7</div>
 </section>
 
+<!-- 5 -->
 <section class="slide">
-  <div class="eyebrow">The build · live demo</div>
-  <h2>A working dashboard for 3 stores and 40 items, ranked by money at stake.</h2>
-  <p>Pick a store and run the day hour by hour. Phantom-stock and running-out alerts appear with the reason and what to do. Mark one done and "Saved" goes up. Ask in plain words: <em>"why is milk empty?"</em></p>
-  <div class="cols" style="grid-template-columns:1fr 1fr">
-    <div><h4>Try it</h4><p><a href="dashboard.html">Open the live demo →</a></p></div>
-    <div><h4>Under the hood</h4><p>Exponential-smoothing demand forecast × weekday and hour curves · Poisson zero-sales test for phantom stock · lead-time cover model for reorders.</p></div>
+  <div class="eyebrow">Market · India first</div>
+  <h2>₹20,000 Cr a year is lost on Indian supermarket shelves.</h2>
+  <div class="split">
+    <div class="rings">
+      <div style="width:100%;height:100%;background:#f6f4ee;border:1px solid var(--line)">TAM</div>
+      <div style="width:62%;height:62%;background:#efe9dc;border:1px solid var(--line2)">SAM</div>
+      <div style="width:26%;height:26%;background:var(--red);color:#fff;padding-top:7%">SOM</div>
+    </div>
+    <div class="mkt">
+      <div><b>TAM</b><p>Every organised grocery store in India: ~20,000 stores × ₹1.8 L/yr</p><span class="big">₹360 Cr</span></div>
+      <div><b>SAM</b><p>Mid-sized chains like Arima-24 (10–200 stores) with POS data but no forecasting team: ~8,000 stores</p><span class="big">₹144 Cr</span></div>
+      <div><b>SOM</b><p>5% of SAM in 3 years: 400 stores, ~15 chains</p><span class="big">₹7.2 Cr</span></div>
+      <p style="margin-top:10px;font-size:clamp(8px,.95vw,12px)">Bottom-up estimates. Organised grocery in India is ~₹5 L Cr a year; 4% of that is lost to stock-outs, which is ₹20,000 Cr. Global expansion (SE Asia, Middle East) comes later.</p>
+    </div>
   </div>
   <div class="n">5 / 7</div>
 </section>
 
+<!-- 6 -->
 <section class="slide">
-  <div class="eyebrow">Business viability</div>
-  <h2>For a 20-store chain, it pays for itself in the first month.</h2>
-  <div class="cols" style="grid-template-columns:repeat(4,1fr)">
-    <div><div class="big">₹60 Cr</div><p>yearly revenue, 20 stores (assumed)</p></div>
-    <div><div class="big">₹2.4 Cr</div><p>lost to empty shelves a year at 4%</p></div>
-    <div><div class="big">₹1 Cr</div><p>recovered if we fix 40% of it (pilot target)</p></div>
-    <div><div class="big">₹15k</div><p>per store per month, so ₹36 L a year. That's about a 2.8x return for the chain.</p></div>
+  <div class="eyebrow">Business model &amp; competition</div>
+  <h2>₹15,000 per store per month. It pays back about 2.8x.</h2>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+    <div><div class="big">₹60 Cr</div><p>revenue, 20-store chain like Arima-24 (assumed)</p></div>
+    <div><div class="big">₹2.4 Cr</div><p>lost a year to empty shelves (4%)</p></div>
+    <div><div class="big">₹1 Cr</div><p>recovered if 40% is fixed</p></div>
+    <div><div class="big">₹36 L</div><p>ShelfSense cost per year, so the chain gets ~2.8x back</p></div>
   </div>
-  <p style="margin-top:14px">It needs no new hardware: it reads the POS and inventory data the store already has. Shelf cameras are an optional add-on later.</p>
+  <table>
+    <tr><th></th><th>Needs new hardware</th><th>Catches phantom stock</th><th>Forecasts reorders</th><th>Cost for a mid-sized chain</th></tr>
+    <tr><td>Shelf cameras / robots (Trax, Focal Systems)</td><td class="x">Yes</td><td class="y">Yes</td><td class="x">No</td><td>₹₹₹₹</td></tr>
+    <tr><td>Retail ERP min/max (Ginesys, SAP)</td><td class="y">No</td><td class="x">No</td><td>Basic</td><td>₹₹</td></tr>
+    <tr><td>Manual shelf audits</td><td class="y">No</td><td>Sometimes</td><td class="x">No</td><td>Staff time</td></tr>
+    <tr class="us"><td>ShelfSense</td><td class="y">No</td><td class="y">Yes</td><td class="y">Yes</td><td>₹</td></tr>
+  </table>
   <div class="n">6 / 7</div>
 </section>
 
+<!-- 7 -->
 <section class="slide">
-  <div class="eyebrow">Rollout &amp; honest limits</div>
-  <h2>Start with one store and the 200 items that matter most.</h2>
-  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
-    <div><h4>Weeks 1–2</h4><p>Connect POS + inventory. Learn sales patterns. Phantom alerts only.</p></div>
-    <div><h4>Weeks 3–6</h4><p>Add reorder suggestions. Measure stock-out rate and lost sales against a control store.</p></div>
-    <div><h4>Week 8+</h4><p>Roll out to the chain. Send supplier orders automatically once suggestions are 95%+ accepted.</p></div>
+  <div class="eyebrow">Go-to-market &amp; roadmap</div>
+  <h2>Prove it in one store in 6 weeks, then grow chain by chain.</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+    <div><h4>Weeks 1–2 · Pilot</h4><p>Connect one Arima-24 store's POS + inventory. Top 200 items. Phantom alerts only.</p></div>
+    <div><h4>Weeks 3–6 · Prove</h4><p>Add reorder suggestions. Compare stock-outs and lost sales with a control store.</p></div>
+    <div><h4>Month 3+ · Scale</h4><p>All 20 stores, then sell to other mid-sized chains using Arima-24's numbers as proof.</p></div>
   </div>
-  <p style="margin-top:14px">Limits: slow-selling items have too few sales for the silence check, so they need shelf cameras or staff scans. Data is simulated in this demo.</p>
+  <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:0;border-top:0">
+    <div><h4>Next in the product</h4><p>Automatic supplier orders · phone alerts for floor staff · festival and weather demand signals · optional shelf-camera check for slow sellers</p></div>
+    <div><h4>Honest limits</h4><p>Slow-selling items have too little data for the silence check. The pilot has to measure real savings. The demo uses simulated data.</p></div>
+  </div>
+  <p style="margin-top:auto;color:var(--ink);font-size:clamp(12px,1.5vw,18px)">The ask: one Arima-24 store and 6 weeks of data.</p>
   <div class="n">7 / 7</div>
 </section>
 </div>
-<div class="bar"><a class="btn" href="./">← Home</a><button class="btn dark" onclick="print()">Save as PDF</button></div>
+<div class="bar"><a class="btn" href="./">← Home</a><a class="btn" href="dashboard.html">Dashboard</a><button class="btn dark" onclick="print()">Save as PDF</button></div>
 </body></html>
