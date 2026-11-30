@@ -1,83 +1,175 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ShelfSense</title>
-<meta name="description" content="AI that finds empty shelves before customers do.">
+<title>ShelfSense · No more empty shelves</title>
+<meta name="description" content="AI that finds empty supermarket shelves before customers do, and tells staff what to fix first.">
+<meta property="og:image" content="img/hero.jpg">
 <link rel="stylesheet" href="theme.css">
 <style>
-.hero{padding:clamp(64px,10vw,120px) 0 56px;text-align:center}
-.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.02;margin:14px auto 20px;max-width:14ch}
+.nav{position:sticky;top:0;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);z-index:10}
+.hero{padding:clamp(56px,9vw,104px) 0 40px;text-align:center}
+.hero h1{font-size:clamp(42px,7.5vw,92px);line-height:1;margin:14px auto 20px;max-width:13ch}
 .hero h1 em{color:var(--red);font-style:italic}
-.hero p{color:var(--soft);font-size:clamp(16px,1.8vw,20px);line-height:1.5;max-width:56ch;margin:0 auto 32px}
+.hero p.lead{color:var(--soft);font-size:clamp(16px,1.8vw,20px);line-height:1.5;max-width:56ch;margin:0 auto 30px}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.cta .btn{padding:14px 24px;font-size:16px;text-decoration:none}
-.shelf{display:grid;grid-template-columns:repeat(8,1fr);gap:0;border:1px solid var(--line);max-width:760px;margin:56px auto 0;background:var(--box)}
-.shelf span{height:64px;border-right:1px solid var(--line);position:relative}
-.shelf span:last-child{border-right:0}
-.shelf span::after{content:"";position:absolute;left:22%;right:22%;bottom:10px;top:14px;border-radius:4px;background:var(--line2);animation:pulse 4s infinite}
-.shelf span.gone::after{background:transparent;border:1.5px dashed var(--red)}
-.shelf span.ph::after{background:transparent;border:1.5px dashed var(--gold)}
-@keyframes pulse{50%{opacity:.75}}
-.cap{font-size:13px;color:var(--faint);text-align:center;margin-top:10px}
-.sec{padding:72px 0 0}
-.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,46px);letter-spacing:-.02em;margin:10px 0 28px;max-width:20ch}
-.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.cta .btn{padding:14px 26px;font-size:16px;text-decoration:none}
+.photo{position:relative;margin-top:clamp(40px,6vw,64px);border:1px solid var(--line);overflow:hidden;aspect-ratio:21/9;background:#eee}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.float{position:absolute;background:#fff;border:1px solid var(--line);padding:14px 16px;max-width:300px;text-align:left;box-shadow:0 12px 32px rgba(22,21,15,.14);animation:rise .9s both}
+.float b{display:block;font-size:14px;margin:6px 0 4px}
+.float span.s{font-size:12.5px;color:var(--soft);line-height:1.4;display:block}
+.f1{left:4%;top:12%}.f2{right:4%;bottom:12%;animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.logos{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap;padding:28px 0;color:var(--faint);font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.sec{padding:clamp(64px,8vw,96px) 0 0}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.2vw,50px);letter-spacing:-.02em;line-height:1.06;margin:10px 0 18px;max-width:20ch}
+.sec .sub{color:var(--soft);font-size:17px;line-height:1.55;max-width:58ch;margin:0 0 32px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .cell h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:10px 0 8px}
 .cell p{color:var(--soft);font-size:15px;line-height:1.55;margin:0}
-.big{font-family:var(--serif);font-size:clamp(34px,4vw,48px)}
-.end{text-align:center;padding:96px 0 40px}
-.end h2{margin:0 auto 24px}
-footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media (max-width:820px){.g3,.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+.big{font-family:var(--serif);font-size:clamp(36px,4.2vw,52px);line-height:1}
+.imgcell{padding:0;overflow:hidden;min-height:340px}
+.imgcell img{width:100%;height:100%;object-fit:cover;display:block}
+.step{padding:0}
+.step img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.step .in{padding:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.two>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(20px,3vw,36px)}
+.two .gold{color:var(--gold)}.two .red{color:var(--red)}
+.mock{background:var(--box)}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-size:15px}.row .r{font-family:var(--serif);font-size:18px}
+.row p{grid-column:1/-1;font-size:13.5px}
+.quote{font-family:var(--serif);font-size:clamp(24px,3vw,36px);line-height:1.25;letter-spacing:-.01em;max-width:28ch;margin:0}
+.band{position:relative;margin-top:clamp(64px,8vw,96px);aspect-ratio:21/8;overflow:hidden;border:1px solid var(--line)}
+.band img{width:100%;height:100%;object-fit:cover;display:block}
+.band .over{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.85) 38%,rgba(255,255,255,0) 70%);display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px)}
+.band h2{margin:0 0 20px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--faint);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--soft);line-height:1.55;margin:12px 0 0;max-width:70ch}
+footer{margin-top:clamp(72px,9vw,112px);border-top:1px solid var(--line);padding:48px 0 28px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+.fgrid h5{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 12px;font-weight:500}
+.fgrid a{display:block;color:var(--soft);text-decoration:none;font-size:14px;margin:0 0 9px}
+.fgrid a:hover{color:var(--ink)}
+.fbig{font-family:var(--serif);font-size:clamp(56px,13vw,180px);letter-spacing:-.04em;line-height:.9;margin:48px 0 20px;color:var(--ink)}
+.fbig i{color:var(--red);font-style:normal}
+.fbottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:860px){.g2,.g3,.two{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}
+  .photo{aspect-ratio:4/3}.f1{left:3%;top:4%;max-width:72%}.f2{right:3%;bottom:4%;max-width:72%}.band{aspect-ratio:auto}.band img{position:absolute;inset:0}.band .over{position:relative;background:rgba(255,255,255,.9)}
+  .nav .hide{display:none}}
 </style></head><body>
 <div class="wrap">
-<nav class="nav"><div class="mark">Shelf<i>·</i>Sense</div>
-  <div><a href="#how">How it works</a><a href="deck.html">Pitch</a><a href="dashboard.html" style="color:var(--ink)">Open dashboard →</a></div></nav>
+<nav class="nav"><a href="./" class="mark" style="text-decoration:none">Shelf<i>·</i>Sense</a>
+  <div><a class="hide" href="#problem">Problem</a><a class="hide" href="#how">How it works</a><a class="hide" href="deck.html">Pitch</a><a href="dashboard.html" style="color:var(--ink)">Open dashboard →</a></div></nav>
 
 <section class="hero">
-  <div class="eyebrow">AI for supermarket shelves · built for Arima-24</div>
+  <div class="eyebrow">AI for supermarket shelves</div>
   <h1 class="serif">No more <em>empty</em> shelves.</h1>
-  <p>ShelfSense watches every sale and every stock number, spots the shelves that are empty or about to be, and tells staff what to fix first.</p>
+  <p class="lead">ShelfSense watches every sale and every stock number. It spots shelves that are empty, or about to be, and tells your staff what to fix first.</p>
   <div class="cta"><a class="btn dark" href="dashboard.html">Enter the dashboard →</a><a class="btn" href="deck.html">See the pitch</a></div>
-  <div class="shelf"><span></span><span></span><span class="ph"></span><span></span><span></span><span class="gone"></span><span></span><span></span></div>
-  <div class="cap"><span style="color:var(--gold)">Gold</span>: the system says it's there, but it isn't on the shelf. <span style="color:var(--red)">Red</span>: it's really running out.</div>
+  <div class="photo">
+    <img src="img/hero.jpg" alt="A supermarket aisle with full shelves">
+    <div class="float f1"><span class="pill" style="color:var(--gold)">Missing from shelf</span><b>Amul Toned Milk 500ml</b><span class="s">System says 42 in stock, but none sold in 3 hours. → Check the aisle 1 chiller.</span></div>
+    <div class="float f2"><span class="pill" style="color:var(--red)">Running out</span><b>Aashirvaad Atta 5kg</b><span class="s">1.2 days left, delivery takes 3. → Reorder 60 today.</span></div>
+  </div>
+</section>
+</div>
+
+<div class="logos wrap"><span>Works with your POS</span><span>·</span><span>No cameras needed</span><span>·</span><span>Live in 2 weeks</span><span>·</span><span>Built for Indian chains</span></div>
+
+<div class="wrap">
+<section class="sec" id="problem">
+  <div class="eyebrow">The problem</div>
+  <h2>A customer comes in for milk. The shelf is empty. The sale is lost.</h2>
+  <div class="grid g2">
+    <div class="cell imgcell"><img src="img/aisle.jpg" alt="Grocery aisle" loading="lazy"></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;border:0">
+      <div class="cell"><div class="big">8%</div><p>of items are out of stock at any moment in a typical grocery store</p></div>
+      <div class="cell"><div class="big">~4%</div><p>of grocery revenue is lost to empty shelves</p></div>
+      <div class="cell"><div class="big">1 in 3</div><p>shoppers buy the item at another store instead</p></div>
+      <div class="cell"><div class="big">₹2.4 Cr</div><p>lost a year by a 20-store chain like Arima-24</p></div>
+    </div>
+  </div>
 </section>
 
 <section class="sec">
-  <div class="eyebrow">The problem</div>
-  <h2>A customer comes in for milk. The shelf is empty. The sale is lost.</h2>
-  <div class="grid g4">
-    <div class="cell"><div class="big">8%</div><p>of items are out of stock at any moment in a typical grocery store</p></div>
-    <div class="cell"><div class="big">~4%</div><p>of grocery revenue is lost to empty shelves</p></div>
-    <div class="cell"><div class="big">1 in 3</div><p>shoppers buy the item at another store instead</p></div>
-    <div class="cell"><div class="big">2</div><p>different causes, and today stores treat them as one</p></div>
+  <div class="eyebrow">Why it happens</div>
+  <h2>There are two kinds of empty shelf. Most stores can't tell them apart.</h2>
+  <div class="two">
+    <div><span class="pill gold">Phantom stock</span><h3 class="serif" style="font-weight:400;font-size:28px;margin:14px 0 8px">The system says yes. The shelf says no.</h3><p style="color:var(--soft);line-height:1.55;margin:0">The stock is in the back room, on the wrong shelf, or damaged. Because the system thinks it's fine, it never reorders. Nobody notices until a customer complains, or just leaves.</p></div>
+    <div><span class="pill red">Real stock-out</span><h3 class="serif" style="font-weight:400;font-size:28px;margin:14px 0 8px">It ran out before the truck came.</h3><p style="color:var(--soft);line-height:1.55;margin:0">Reorder levels are fixed numbers set months ago. They don't know it's a Sunday, a festival week, or that this store sells twice as much bread as the one across town.</p></div>
   </div>
 </section>
 
 <section class="sec" id="how">
   <div class="eyebrow">How it works</div>
   <h2>Three checks, every hour, for every item in every store.</h2>
+  <p class="sub">ShelfSense uses the till and stock data you already have. There's no new hardware and no cameras.</p>
   <div class="grid g3">
-    <div class="cell"><div class="eyebrow">01</div><h3>Forecast</h3><p>Learns how much each item sells at each store, by hour and by day of the week.</p></div>
-    <div class="cell"><div class="eyebrow">02</div><h3>Silence check</h3><p>Usually sells 6 an hour, hasn't sold any in 3 hours, and the system says it's in stock? It's missing from the shelf. Go and look.</p></div>
-    <div class="cell"><div class="eyebrow">03</div><h3>Cover check</h3><p>Will what's left last until the next delivery? If not, reorder the right amount today.</p></div>
+    <div class="cell step"><img src="img/long-aisle.jpg" alt="" loading="lazy"><div class="in"><div class="eyebrow">01 · Forecast</div><h3>How much will sell</h3><p>Learns how much each item sells at each store, by hour and by day of the week, and updates every hour.</p></div></div>
+    <div class="cell step"><img src="img/chiller.jpg" alt="" loading="lazy"><div class="in"><div class="eyebrow">02 · Silence check</div><h3>Is it really on the shelf?</h3><p>It usually sells 6 an hour, hasn't sold any in 3, and the system says it's there? That's almost never luck. Someone goes and looks.</p></div></div>
+    <div class="cell step"><img src="img/produce.jpg" alt="" loading="lazy"><div class="in"><div class="eyebrow">03 · Cover check</div><h3>Will it last?</h3><p>Is what's left enough until the next delivery? If not, it tells you to reorder the right amount today, not next week.</p></div></div>
   </div>
 </section>
 
 <section class="sec">
-  <div class="eyebrow">What staff see</div>
-  <h2>One list, ranked by money at stake.</h2>
   <div class="grid g2">
-    <div class="cell"><span class="pill ph" style="color:var(--gold)">Missing from shelf</span><h3>Amul Toned Milk 500ml</h3><p>System says 42 in stock, but none sold in 3 hours. → Check the chiller in aisle 1 and the back room.</p></div>
-    <div class="cell"><span class="pill" style="color:var(--red)">Running out</span><h3>Aashirvaad Atta 5kg</h3><p>Only 1.2 days left, and the supplier takes 3. → Reorder 60 today.</p></div>
+    <div class="cell" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="eyebrow">What your staff see</div>
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,46px);letter-spacing:-.02em;margin:10px 0 14px">One list, ranked by money at stake.</h2>
+      <p>No reports to read. Every alert says what's wrong, why, what to do, and how much it's worth. Tick it off and "Saved" goes up.</p>
+      <div style="margin-top:22px"><a class="btn dark" href="dashboard.html" style="text-decoration:none;display:inline-block">Try the live dashboard →</a></div>
+    </div>
+    <div class="cell mock">
+      <div class="row"><b>Aashirvaad Atta 5kg</b><span class="r">₹4,770</span><p><span class="pill" style="color:var(--red)">Running out</span> &nbsp;Reorder 60 today</p></div>
+      <div class="row"><b>Amul Toned Milk 500ml</b><span class="r">₹1,340</span><p><span class="pill" style="color:var(--gold)">Phantom</span> &nbsp;Check the aisle 1 chiller</p></div>
+      <div class="row"><b>Maggi Noodles 4-pack</b><span class="r">₹1,120</span><p><span class="pill" style="color:var(--red)">Running out</span> &nbsp;Reorder 48 today</p></div>
+      <div class="row"><b>Britannia Bread</b><span class="r">₹860</span><p><span class="pill" style="color:var(--gold)">Phantom</span> &nbsp;Check aisle 2 and the back room</p></div>
+    </div>
   </div>
 </section>
 
-<section class="end">
-  <h2 class="serif" style="font-weight:400;font-size:clamp(30px,4.5vw,52px);letter-spacing:-.02em">Run a day at Arima-24.</h2>
-  <div class="cta"><a class="btn dark" href="dashboard.html">Enter the dashboard →</a></div>
+<section class="sec">
+  <div class="grid g4">
+    <div class="cell"><div class="big">₹1 Cr</div><p>recovered a year for a 20-store chain, at a 40% fix rate</p></div>
+    <div class="cell"><div class="big">2.8x</div><p>return on what ShelfSense costs</p></div>
+    <div class="cell"><div class="big">2 weeks</div><p>to go live in the first store</p></div>
+    <div class="cell"><div class="big">0</div><p>cameras, sensors or new hardware</p></div>
+  </div>
 </section>
 
-<footer><span>ShelfSense · ForgeX Tech &amp; AI · Itish Pande</span><span>Demo data is simulated.</span></footer>
+<section class="sec faq">
+  <div class="eyebrow">Questions</div>
+  <h2>The honest answers.</h2>
+  <details><summary>Do we need cameras on the shelves?</summary><p>No. ShelfSense works from the sales and stock data your POS already records. Cameras can be added later for slow-selling items, where there's too little sales data to spot a problem.</p></details>
+  <details><summary>How does it know an item is missing if the system says it's there?</summary><p>It knows how fast each item normally sells at that hour. If milk usually sells 6 an hour and hasn't sold once in 3 hours, the chance of that being luck is under 1%. So it's probably not on the shelf.</p></details>
+  <details><summary>Will it order from suppliers on its own?</summary><p>Not at first. It suggests the order and your team approves it. Once suggestions are accepted more than 95% of the time, you can switch on automatic orders.</p></details>
+  <details><summary>Is this live?</summary><p>This is a working demo running on simulated data for a hypothetical chain, Arima-24. The next step is a 6-week pilot in one real store.</p></details>
+</section>
+
+<section class="band">
+  <img src="img/bags.jpg" alt="" loading="lazy">
+  <div class="over">
+    <h2 class="serif" style="font-weight:400;font-size:clamp(30px,4.5vw,54px);letter-spacing:-.02em;line-height:1.05;max-width:12ch">Every customer leaves with what they came for.</h2>
+    <div><a class="btn dark" href="dashboard.html" style="text-decoration:none;display:inline-block;padding:14px 26px;font-size:16px">Enter the dashboard →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div><a href="./" class="mark" style="text-decoration:none;color:var(--ink);font-size:24px">Shelf<i>·</i>Sense</a>
+      <p style="color:var(--soft);font-size:14px;line-height:1.55;max-width:34ch;margin:12px 0 0">AI that finds empty supermarket shelves before customers do. Built for ForgeX Tech &amp; AI at Mesa School of Business.</p></div>
+    <div><h5>Product</h5><a href="dashboard.html">Dashboard</a><a href="#how">How it works</a><a href="#problem">The problem</a></div>
+    <div><h5>Company</h5><a href="deck.html">Pitch deck</a><a href="https://github.com/Itishx/shelfsense">GitHub</a><a href="https://affctve.com">Affective</a></div>
+    <div><h5>Contact</h5><a href="mailto:itishpande21@gmail.com">Email</a><a href="https://affctve.com">affctve.com</a></div>
+  </div>
+  <div class="fbig">Shelf<i>·</i>Sense</div>
+  <div class="fbottom"><span>© 2026 ShelfSense · Itish Pande</span><span>Demo data is simulated · Photos: Unsplash</span></div>
+</footer>
 </div>
 </body></html>
